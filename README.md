@@ -29,8 +29,12 @@ mutation it carries, on two sources of data:
 |---|---|---|---|---|
 | Binary | TCGA | XGBoost | 0.90 | 0.78 (mutated class) |
 | Binary | CCLE | XGBoost | 0.89 | 0.92 (mutated class) |
-| Multiclass | TCGA | Random forest | 0.88 | 0.80 (macro) |
-| Multiclass | CCLE | XGBoost | 0.75 | 0.62 (macro) |
+| Multiclass | TCGA | XGBoost | 0.82 | 0.42 (macro) |
+| Multiclass | CCLE | XGBoost | 0.71 | 0.36 (macro) |
+
+Expression separates mutated from wild-type samples well, but it does not reveal the variant type: the rare classes (deletions, insertions, substitutions) are mostly missed, and the multiclass accuracy comes from the large classes.
+
+The top-ranked genes include canonical p53 targets such as MDM2, CDKN1A (p21), GDF15, DDB2 and EDA2R, which mutant p53 fails to switch on.
 
 ## Repository
 
@@ -59,8 +63,5 @@ merged dataset it produces is. The notebook keeps the bladder, breast and brain 
 ## Limitations
 
 - Each figure comes from a single random split, with no cross-validation or confidence interval.
-- The feature-importance plots rank the first ten columns of the dataset rather than the ten most
-  important features, so the gene-by-gene interpretation that follows them should be read with
-  that in mind.
 - In CCLE, cell lines with more than one TP53 mutation appear once per mutation, so the same
   cell line can fall on both sides of the split.
